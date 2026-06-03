@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: #0a0e1a;
+  color: #c9d1d9;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar personalizado ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0d1428; }
+::-webkit-scrollbar-thumb { background: #1e2d4d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00f5ff44; }
+
+/* ─── Componentes reutilizables ──────────────────────────────────────────── */
+@layer components {
+  .cyber-card {
+    @apply bg-cyber-card border border-cyber-border rounded-xl p-5 shadow-card;
+    background: linear-gradient(135deg, rgba(17, 24, 39, 0.9), rgba(13, 20, 40, 0.95));
+    backdrop-filter: blur(12px);
+  }
+
+  .cyber-card-glow {
+    @apply cyber-card;
+    box-shadow: 0 0 0 1px rgba(0, 245, 255, 0.15), 0 4px 24px rgba(0, 0, 0, 0.4);
+    transition: box-shadow 0.3s ease;
+  }
+  .cyber-card-glow:hover {
+    box-shadow: 0 0 0 1px rgba(0, 245, 255, 0.4), 0 4px 32px rgba(0, 245, 255, 0.15);
+  }
+
+  .cyber-btn {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-cyber-bg;
+  }
+
+  .cyber-btn-primary {
+    @apply cyber-btn bg-cyber-cyan text-cyber-bg hover:bg-cyan-300 focus:ring-cyber-cyan;
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+  }
+  .cyber-btn-primary:hover {
+    box-shadow: 0 0 25px rgba(0, 245, 255, 0.5);
+  }
+
+  .cyber-btn-danger {
+    @apply cyber-btn bg-cyber-red text-white hover:bg-red-400 focus:ring-cyber-red;
+    box-shadow: 0 0 15px rgba(255, 49, 49, 0.3);
+  }
+
+  .cyber-btn-ghost {
+    @apply cyber-btn border border-cyber-border text-cyber-text hover:border-cyber-cyan hover:text-cyber-cyan bg-transparent;
+  }
+
+  .cyber-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium;
+  }
+
+  .badge-critical { @apply cyber-badge bg-red-900/50 text-red-300 border border-red-700/50; }
+  .badge-high     { @apply cyber-badge bg-orange-900/50 text-orange-300 border border-orange-700/50; }
+  .badge-medium   { @apply cyber-badge bg-yellow-900/50 text-yellow-300 border border-yellow-700/50; }
+  .badge-low      { @apply cyber-badge bg-green-900/50 text-green-300 border border-green-700/50; }
+
+  .badge-waf      { @apply cyber-badge bg-purple-900/50 text-purple-300 border border-purple-700/50; }
+  .badge-rate     { @apply cyber-badge bg-blue-900/50 text-blue-300 border border-blue-700/50; }
+  .badge-blocked  { @apply cyber-badge bg-red-900/50 text-red-300 border border-red-700/50; }
+
+  .cyber-input {
+    @apply w-full bg-cyber-surface border border-cyber-border rounded-lg px-3 py-2 text-cyber-text text-sm
+           focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan
+           placeholder-cyber-muted font-mono transition-colors;
+  }
+
+  .cyber-table {
+    @apply w-full text-sm text-left;
+  }
+  .cyber-table thead tr {
+    @apply border-b border-cyber-border;
+  }
+  .cyber-table thead th {
+    @apply px-4 py-3 text-cyber-muted font-mono text-xs uppercase tracking-wider;
+  }
+  .cyber-table tbody tr {
+    @apply border-b border-cyber-border/40 hover:bg-cyber-surface/50 transition-colors;
+  }
+  .cyber-table tbody td {
+    @apply px-4 py-3 font-mono text-xs;
+  }
+
+  .stat-number {
+    @apply text-3xl font-bold font-mono;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 text-cyber-muted hover:text-cyber-cyan hover:bg-cyber-cyan/5;
+  }
+  .nav-link.active {
+    @apply text-cyber-cyan bg-cyber-cyan/10 border-l-2 border-cyber-cyan;
+  }
+
+  /* Grid de fondo */
+  .cyber-grid-bg {
+    background-image: linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .terminal-text {
+    @apply font-mono text-cyber-green text-xs;
+  }
+
+  .live-dot {
+    @apply w-2 h-2 rounded-full bg-cyber-green animate-pulse-slow;
+    box-shadow: 0 0 6px rgba(57, 255, 20, 0.8);
+  }
+}
